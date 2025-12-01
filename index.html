@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>متابعة العادات الأسبوعية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f4f6;
+      color: #0f172a;
+      direction: rtl;
+    }
+
+    body.dark {
+      background: #020617;
+      color: #e5e7eb;
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.7rem;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 14px;
+    }
+
+    body.dark .subtitle {
+      color: #9ca3af;
+    }
+
+    .controls,
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    button.primary {
+      background: #2563eb;
+      color: #eff6ff;
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    button.danger {
+      background: #dc2626;
+      color: #fee2e2;
+    }
+
+    body.dark button.secondary {
+      background: #1e293b;
+      color: #e5e7eb;
+    }
+
+    button.icon {
+      padding-inline: 8px;
+      font-size: 0.78rem;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      outline: none;
+      background: #ffffff;
+      color: inherit;
+    }
+
+    input[type="number"] {
+      width: 80px;
+      text-align: center;
+    }
+
+    select {
+      min-width: 140px;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px #bfdbfe;
+    }
+
+    body.dark input[type="text"],
+    body.dark input[type="number"],
+    body.dark select {
+      background: #020617;
+      border-color: #374151;
+      color: #e5e7eb;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+
+    .small {
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    body.dark .small {
+      color: #9ca3af;
+    }
+
+    .section-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .section-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: #e5e7eb;
+      font-size: 0.8rem;
+    }
+
+    body.dark .section-chip {
+      background: #111827;
+    }
+
+    .section-chip-name {
+      font-weight: 500;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      font-size: 0.83rem;
+    }
+
+    body.dark table {
+      background: #020617;
+    }
+
+    thead {
+      background: #f9fafb;
+    }
+
+    body.dark thead {
+      background: #020617;
+    }
+
+    th,
+    td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    body.dark th,
+    body.dark td {
+      border-color: #1f2937;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: right;
+      min-width: 150px;
+    }
+
+    th:nth-child(2),
+    td:nth-child(2) {
+      min-width: 120px;
+    }
+
+    th {
+      font-weight: 600;
+      color: #4b5563;
+    }
+
+    body.dark th {
+      color: #e5e7eb;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .progress-wrapper {
+      width: 100%;
+      max-width: 140px;
+      margin: 0 auto;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      border-radius: 999px;
+      transition: width 0.2s ease-out;
+    }
+
+    .progress-label {
+      font-size: 0.75rem;
+      margin-top: 3px;
+      color: #4b5563;
+    }
+
+    body.dark .progress-bar {
+      background: #1f2937;
+    }
+
+    body.dark .progress-label {
+      color: #e5e7eb;
+    }
+
+    .dashboard {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dash-card {
+      flex: 1 1 200px;
+      min-width: 190px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    body.dark .dash-card {
+      background: #020617;
+      border-color: #1f2937;
+    }
+
+    .dash-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .dash-value {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .dash-sub {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    body.dark .dash-sub {
+      color: #9ca3af;
+    }
+
+    .overall {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .overall span.value {
+      font-weight: 600;
+    }
+
+    .week-label {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    body.dark .week-label {
+      color: #9ca3af;
+    }
+
+    @media (max-width: 840px) {
+      table {
+        font-size: 0.8rem;
+      }
+
+      th,
+      td {
+        padding: 6px 4px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .table-wrapper {
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+      }
+
+      table,
+      thead,
+      tbody,
+      th,
+      td,
+      tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      #habitBody tr {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e5e7eb;
+        margin-bottom: 12px;
+        padding: 8px 10px;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+      }
+
+      body.dark #habitBody tr {
+        background: #020617;
+        border-color: #1f2937;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.7);
+      }
+
+      #habitBody td {
+        border: none !important;
+        padding: 6px 0;
+        text-align: right !important;
+      }
+
+      #habitBody td::before {
+        content: attr(data-label);
+        display: inline-block;
+        min-width: 100px;
+        font-size: 0.78rem;
+        color: #6b7280;
+        margin-left: 6px;
+      }
+
+      body.dark #habitBody td::before {
+        color: #9ca3af;
+      }
+
+      #habitBody td:first-child {
+        font-size: 0.95rem;
+        font-weight: 700;
+        padding-bottom: 8px;
+      }
+
+      #habitBody td:first-child::before {
+        content: "";
+      }
+
+      #habitBody td[data-label="الإجراءات"] {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      #habitBody td[data-label="الإجراءات"] button {
+        flex: 1;
+      }
+
+      .progress-wrapper {
+        max-width: 100%;
+      }
+
+      .app {
+        padding-inline: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>متابعة العادات الأسبوعية</h1>
+    <div class="subtitle">
+      نظام متكامل لإدارة العادات حسب الأقسام، مع جدول أسبوعي، نسبة التقدم، ولوحة تحكم، مع حفظ كامل للبيانات في متصفحك.
+    </div>
+
+    <div class="controls">
+      <button type="button" class="primary" id="resetWeekBtn">تصفير هذا الأسبوع</button>
+      <button type="button" class="secondary" id="themeToggleBtn">🌙 وضع ليلي</button>
+      <button type="button" class="secondary" id="infoBtn">ℹ تعليمات سريعة</button>
+      <span class="week-label" id="weekLabel"></span>
+    </div>
+
+    <div class="section-title">إدارة الأقسام</div>
+    <div class="row">
+      <input type="text" id="newSectionName" placeholder="اسم القسم (مثال: دين، صحة، عمل)..." />
+      <button type="button" class="primary" id="addSectionBtn">➕ إضافة قسم</button>
+    </div>
+    <div class="small">يمكنك تعديل أو حذف الأقسام، وسيتم ربط كل عادة بأحد الأقسام.</div>
+    <div class="section-list" id="sectionList"></div>
+
+    <div class="section-title">إضافة عادة جديدة</div>
+    <div class="row">
+      <input type="text" id="newHabitName" placeholder="اسم العادة..." />
+      <input type="number" id="newHabitTarget" min="1" value="3" />
+      <select id="newHabitSection"></select>
+      <button type="button" class="primary" id="addHabitBtn">➕ إضافة عادة</button>
+    </div>
+    <div class="small">الهدف الأسبوعي هو عدد الأيام التي تريد تحقيق العادة فيها خلال الأسبوع.</div>
+
+    <div class="section-title">تصفية العادات حسب القسم</div>
+    <div class="row">
+      <select id="filterSection"></select>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>العادة</th>
+            <th>القسم</th>
+            <th>الأحد</th>
+            <th>الاثنين</th>
+            <th>الثلاثاء</th>
+            <th>الأربعاء</th>
+            <th>الخميس</th>
+            <th>الجمعة</th>
+            <th>السبت</th>
+            <th>الهدف / أسبوع</th>
+            <th>تم هذا الأسبوع</th>
+            <th>التقدم</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="habitBody"></tbody>
+      </table>
+    </div>
+
+    <div class="overall">
+      <div>متوسط التقدم العام هذا الأسبوع: <span class="value" id="overallPercent">0%</span></div>
+      <div>عدد العادات المكتملة (100٪ أو أكثر): <span class="value" id="completedHabits">0</span></div>
+      <div>إجمالي الأيام المنجزة: <span class="value" id="totalDaysDone">0</span></div>
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">لوحة التحكم</div>
+    <div class="dashboard" id="dashboard"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_SECTIONS_KEY = "ht_sections";
+      const STORAGE_HABITS_KEY = "ht_habits";
+      const STORAGE_THEME_KEY = "ht_theme";
+
+      const days = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+      function uuid() {
+        return "id_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      }
+
+      function getWeekKey(date) {
+        const year = date.getFullYear();
+        const startOfYear = new Date(year, 0, 1);
+        const diff = date - startOfYear;
+        const oneWeek = 7 * 24 * 60 * 60 * 1000;
+        const weekNumber = Math.floor(diff / oneWeek) + 1;
+        return year + "-W" + weekNumber;
+      }
+
+      const CURRENT_WEEK_KEY = getWeekKey(new Date());
+
+      function getCheckKey(weekKey, habitId, dayIndex) {
+        return "ht_check_" + weekKey + "_" + habitId + "_" + dayIndex;
+      }
+
+      function saveToStorage(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+
+      function loadFromStorage(key, fallback) {
+        const raw = localStorage.getItem(key);
+        if (raw === null) return fallback;
+        try {
+          return JSON.parse(raw);
+        } catch {
+          return fallback;
+        }
+      }
+
+      let sections = loadFromStorage(STORAGE_SECTIONS_KEY, []);
+      let habits = loadFromStorage(STORAGE_HABITS_KEY, []);
+
+      function ensureInitialData() {
+        if (sections.length === 0) {
+          sections = [
+            { id: "sec_general", name: "عام" },
+            { id: "sec_deen", name: "دين" },
+            { id: "sec_health", name: "صحة" },
+            { id: "sec_work", name: "عمل" }
+          ];
+          saveToStorage(STORAGE_SECTIONS_KEY, sections);
+        }
+
+        if (habits.length === 0) {
+          habits = [
+            { id: "habit1", name: "ورد القرآن", target: 7, sectionId: "sec_deen", order: 0 },
+            { id: "habit2", name: "المشي 30 دقيقة", target: 5, sectionId: "sec_health", order: 1 },
+            { id: "habit3", name: "قراءة 10 صفحات", target: 3, sectionId: "sec_general", order: 2 }
+          ];
+          saveToStorage(STORAGE_HABITS_KEY, habits);
+        }
+      }
+
+      ensureInitialData();
+
+      function saveSections() {
+        saveToStorage(STORAGE_SECTIONS_KEY, sections);
+      }
+
+      function saveHabits() {
+        habits.forEach((h, idx) => {
+          if (typeof h.order !== "number") h.order = idx;
+        });
+        saveToStorage(STORAGE_HABITS_KEY, habits);
+      }
+
+      let currentFilterSectionId = "all";
+
+      const sectionListEl = document.getElementById("sectionList");
+      const newSectionNameEl = document.getElementById("newSectionName");
+      const addSectionBtn = document.getElementById("addSectionBtn");
+
+      const newHabitNameEl = document.getElementById("newHabitName");
+      const newHabitTargetEl = document.getElementById("newHabitTarget");
+      const newHabitSectionEl = document.getElementById("newHabitSection");
+      const addHabitBtn = document.getElementById("addHabitBtn");
+
+      const filterSectionEl = document.getElementById("filterSection");
+      const habitBodyEl = document.getElementById("habitBody");
+
+      const overallPercentEl = document.getElementById("overallPercent");
+      const completedHabitsEl = document.getElementById("completedHabits");
+      const totalDaysDoneEl = document.getElementById("totalDaysDone");
+      const dashboardEl = document.getElementById("dashboard");
+
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const resetWeekBtn = document.getElementById("resetWeekBtn");
+      const infoBtn = document.getElementById("infoBtn");
+      const weekLabelEl = document.getElementById("weekLabel");
+
+      function setupWeekLabel() {
+        const now = new Date();
+        const dayIndex = now.getDay(); // 0 = Sunday
+        const start = new Date(now);
+        start.setDate(now.getDate() - dayIndex);
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+
+        function fmt(d) {
+          return d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0");
+        }
+
+        weekLabelEl.textContent =
+          "أسبوع: " + CURRENT_WEEK_KEY.replace("-", " ") + " (" + fmt(start) + " - " + fmt(end) + ")";
+      }
+
+      function applyTheme() {
+        const saved = loadFromStorage(STORAGE_THEME_KEY, "light");
+        if (saved === "dark") {
+          document.body.classList.add("dark");
+          themeToggleBtn.textContent = "☀️ وضع نهاري";
+        } else {
+          document.body.classList.remove("dark");
+          themeToggleBtn.textContent = "🌙 وضع ليلي";
+        }
+      }
+
+      function toggleTheme() {
+        const isDark = document.body.classList.toggle("dark");
+        saveToStorage(STORAGE_THEME_KEY, isDark ? "dark" : "light");
+        themeToggleBtn.textContent = isDark ? "☀️ وضع نهاري" : "🌙 وضع ليلي";
+      }
+
+      function buildSectionsUI() {
+        sectionListEl.innerHTML = "";
+        sections.forEach((sec) => {
+          const chip = document.createElement("div");
+          chip.className = "section-chip";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "section-chip-name";
+          nameSpan.textContent = sec.name;
+          chip.appendChild(nameSpan);
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "secondary icon";
+          editBtn.textContent = "✏️";
+          editBtn.addEventListener("click", () => {
+            const newName = prompt("تعديل اسم القسم:", sec.name);
+            if (newName && newName.trim()) {
+              sec.name = newName.trim();
+              saveSections();
+              buildSectionsUI();
+              buildTable();
+            }
+          });
+          chip.appendChild(editBtn);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "danger icon";
+          delBtn.textContent = "✖";
+          delBtn.addEventListener("click", () => {
+            const hasHabits = habits.some((h) => h.sectionId === sec.id);
+            if (hasHabits) {
+              const confirmDelete = confirm(
+                "هذا القسم مرتبط بعادات. إذا حذفته سيتم حذف جميع العادات المرتبطة به. هل أنت متأكد؟"
+              );
+              if (!confirmDelete) return;
+              habits = habits.filter((h) => h.sectionId !== sec.id);
+              saveHabits();
+            }
+            sections = sections.filter((s) => s.id !== sec.id);
+            saveSections();
+            buildSectionsUI();
+            buildFilterSelect();
+            buildNewHabitSectionSelect();
+            buildTable();
+          });
+          chip.appendChild(delBtn);
+
+          sectionListEl.appendChild(chip);
+        });
+
+        buildNewHabitSectionSelect();
+        buildFilterSelect();
+      }
+
+      function buildNewHabitSectionSelect() {
+        newHabitSectionEl.innerHTML = "";
+        if (sections.length === 0) {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "لا توجد أقسام";
+          newHabitSectionEl.appendChild(opt);
+          newHabitSectionEl.disabled = true;
+          addHabitBtn.disabled = true;
+          return;
+        }
+        newHabitSectionEl.disabled = false;
+        addHabitBtn.disabled = false;
+        sections.forEach((sec) => {
+          const opt = document.createElement("option");
+          opt.value = sec.id;
+          opt.textContent = sec.name;
+          newHabitSectionEl.appendChild(opt);
+        });
+      }
+
+      function buildFilterSelect() {
+        filterSectionEl.innerHTML = "";
+        const optAll = document.createElement("option");
+        optAll.value = "all";
+        optAll.textContent = "عرض جميع العادات";
+        filterSectionEl.appendChild(optAll);
+        sections.forEach((sec) => {
+          const opt = document.createElement("option");
+          opt.value = sec.id;
+          opt.textContent = sec.name;
+          filterSectionEl.appendChild(opt);
+        });
+
+        if (
+          currentFilterSectionId !== "all" &&
+          !sections.some((s) => s.id === currentFilterSectionId)
+        ) {
+          currentFilterSectionId = "all";
+        }
+        filterSectionEl.value = currentFilterSectionId;
+      }
+
+      function addSection() {
+        const name = newSectionNameEl.value.trim();
+        if (!name) {
+          alert("رجاءً أدخل اسم القسم.");
+          return;
+        }
+        const newSec = { id: uuid(), name };
+        sections.push(newSec);
+        saveSections();
+        newSectionNameEl.value = "";
+        buildSectionsUI();
+        buildTable();
+      }
+
+      function addHabit() {
+        const name = newHabitNameEl.value.trim();
+        const target = Number(newHabitTargetEl.value) || 0;
+        const sectionId = newHabitSectionEl.value;
+
+        if (!name) {
+          alert("رجاءً أدخل اسم العادة.");
+          return;
+        }
+        if (!sectionId) {
+          alert("رجاءً اختر القسم.");
+          return;
+        }
+        if (target <= 0) {
+          alert("الهدف الأسبوعي يجب أن يكون رقمًا أكبر من صفر.");
+          return;
+        }
+
+        const order =
+          habits.length === 0
+            ? 0
+            : Math.max(...habits.map((h) => (typeof h.order === "number" ? h.order : 0))) + 1;
+
+        const newHabit = { id: uuid(), name, target, sectionId, order };
+        habits.push(newHabit);
+        saveHabits();
+        newHabitNameEl.value = "";
+        buildTable();
+      }
+
+      function buildTable() {
+        habitBodyEl.innerHTML = "";
+
+        const sortedHabits = [...habits].sort((a, b) => {
+          const ao = typeof a.order === "number" ? a.order : 0;
+          const bo = typeof b.order === "number" ? b.order : 0;
+          return ao - bo;
+        });
+
+        const filteredHabits =
+          currentFilterSectionId === "all"
+            ? sortedHabits
+            : sortedHabits.filter((h) => h.sectionId === currentFilterSectionId);
+
+        filteredHabits.forEach((habit) => {
+          const tr = document.createElement("tr");
+          tr.dataset.habitId = habit.id;
+
+          // اسم العادة
+          const nameTd = document.createElement("td");
+          nameTd.dataset.label = "العادة";
+          const nameInput = document.createElement("input");
+          nameInput.type = "text";
+          nameInput.value = habit.name;
+          nameInput.addEventListener("input", () => {
+            habit.name = nameInput.value;
+            saveHabits();
+          });
+          nameTd.appendChild(nameInput);
+          tr.appendChild(nameTd);
+
+          // القسم
+          const sectionTd = document.createElement("td");
+          sectionTd.dataset.label = "القسم";
+          const secSelect = document.createElement("select");
+          sections.forEach((sec) => {
+            const opt = document.createElement("option");
+            opt.value = sec.id;
+            opt.textContent = sec.name;
+            if (sec.id === habit.sectionId) opt.selected = true;
+            secSelect.appendChild(opt);
+          });
+          secSelect.addEventListener("change", () => {
+            habit.sectionId = secSelect.value;
+            saveHabits();
+            buildTable();
+            buildDashboard();
+          });
+          sectionTd.appendChild(secSelect);
+          tr.appendChild(sectionTd);
+
+          // الأيام
+          days.forEach((dayName, dayIndex) => {
+            const td = document.createElement("td");
+            td.dataset.label = dayName;
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            const stored = localStorage.getItem(
+              getCheckKey(CURRENT_WEEK_KEY, habit.id, dayIndex)
+            );
+            cb.checked = stored === "true";
+            cb.addEventListener("change", () => {
+              localStorage.setItem(
+                getCheckKey(CURRENT_WEEK_KEY, habit.id, dayIndex),
+                cb.checked ? "true" : "false"
+              );
+              updateStats();
+            });
+            td.appendChild(cb);
+            tr.appendChild(td);
+          });
+
+          // الهدف
+          const targetTd = document.createElement("td");
+          targetTd.dataset.label = "الهدف / أسبوع";
+          const targetInput = document.createElement("input");
+          targetInput.type = "number";
+          targetInput.min = "0";
+          targetInput.value = habit.target;
+          targetInput.addEventListener("input", () => {
+            const v = Number(targetInput.value) || 0;
+            habit.target = v;
+            saveHabits();
+            updateStats();
+          });
+          targetTd.appendChild(targetInput);
+          tr.appendChild(targetTd);
+
+          // تم هذا الأسبوع
+          const doneTd = document.createElement("td");
+          doneTd.dataset.label = "تم هذا الأسبوع";
+          const doneSpan = document.createElement("span");
+          doneSpan.className = "done-count";
+          doneSpan.textContent = "0";
+          doneTd.appendChild(doneSpan);
+          tr.appendChild(doneTd);
+
+          // التقدم
+          const progTd = document.createElement("td");
+          progTd.dataset.label = "التقدم";
+          const wrapper = document.createElement("div");
+          wrapper.className = "progress-wrapper";
+          const bar = document.createElement("div");
+          bar.className = "progress-bar";
+          const fill = document.createElement("div");
+          fill.className = "progress-fill";
+          const label = document.createElement("div");
+          label.className = "progress-label";
+          label.textContent = "0%";
+          bar.appendChild(fill);
+          wrapper.appendChild(bar);
+          wrapper.appendChild(label);
+          progTd.appendChild(wrapper);
+          tr.appendChild(progTd);
+
+          // الإجراءات
+          const actionsTd = document.createElement("td");
+          actionsTd.dataset.label = "الإجراءات";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "secondary icon";
+          editBtn.textContent = "✏️";
+          editBtn.addEventListener("click", () => {
+            const newName = prompt("اسم العادة:", habit.name);
+            if (newName && newName.trim()) {
+              habit.name = newName.trim();
+            }
+            const newTargetStr = prompt("الهدف الأسبوعي:", String(habit.target));
+            if (newTargetStr && newTargetStr.trim()) {
+              const newTargetVal = Number(newTargetStr);
+              if (!isNaN(newTargetVal) && newTargetVal >= 0) {
+                habit.target = newTargetVal;
+              }
+            }
+            saveHabits();
+            buildTable();
+          });
+          actionsTd.appendChild(editBtn);
+
+          const upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.className = "secondary icon";
+          upBtn.textContent = "↑";
+          upBtn.title = "تحريك لأعلى";
+          const globalIndex = sortedHabits.findIndex((h) => h.id === habit.id);
+          upBtn.disabled = globalIndex <= 0;
+          upBtn.addEventListener("click", () => {
+            if (globalIndex <= 0) return;
+            const prevHabit = sortedHabits[globalIndex - 1];
+            const tempOrder = habit.order;
+            habit.order = prevHabit.order;
+            prevHabit.order = tempOrder;
+            saveHabits();
+            buildTable();
+          });
+          actionsTd.appendChild(upBtn);
+
+          const downBtn = document.createElement("button");
+          downBtn.type = "button";
+          downBtn.className = "secondary icon";
+          downBtn.textContent = "↓";
+          downBtn.title = "تحريك لأسفل";
+          downBtn.disabled = globalIndex >= sortedHabits.length - 1;
+          downBtn.addEventListener("click", () => {
+            if (globalIndex >= sortedHabits.length - 1) return;
+            const nextHabit = sortedHabits[globalIndex + 1];
+            const tempOrder = habit.order;
+            habit.order = nextHabit.order;
+            nextHabit.order = tempOrder;
+            saveHabits();
+            buildTable();
+          });
+          actionsTd.appendChild(downBtn);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "danger icon";
+          delBtn.textContent = "✖";
+          delBtn.addEventListener("click", () => {
+            if (!confirm("هل تريد حذف هذه العادة وجميع بياناتها للأسبوع الحالي والأسابيع القادمة؟")) {
+              return;
+            }
+
+            const allKeys = Object.keys(localStorage);
+            allKeys.forEach((key) => {
+              if (key.includes("_" + habit.id + "_")) {
+                localStorage.removeItem(key);
+              }
+            });
+
+            habits = habits.filter((h) => h.id !== habit.id);
+            saveHabits();
+            buildTable();
+          });
+          actionsTd.appendChild(delBtn);
+
+          tr.appendChild(actionsTd);
+
+          habitBodyEl.appendChild(tr);
+        });
+
+        updateStats();
+      }
+
+      function updateStats() {
+        const rows = habitBodyEl.querySelectorAll("tr");
+        let totalPercent = 0;
+        let countedHabits = 0;
+        let completedHabits = 0;
+        let totalDaysDone = 0;
+
+        rows.forEach((tr) => {
+          const doneSpan = tr.querySelector(".done-count");
+          const targetInput = tr.querySelector('input[type="number"]');
+          const checkboxes = tr.querySelectorAll('input[type="checkbox"]');
+          const fill = tr.querySelector(".progress-fill");
+          const label = tr.querySelector(".progress-label");
+
+          let doneCount = 0;
+          checkboxes.forEach((cb) => {
+            if (cb.checked) doneCount++;
+          });
+          doneSpan.textContent = doneCount.toString();
+          totalDaysDone += doneCount;
+
+          const target = Number(targetInput.value) || 0;
+          let percent = 0;
+          if (target > 0) {
+            percent = Math.round((doneCount / target) * 100);
+            if (percent > 150) percent = 150;
+            totalPercent += Math.min(percent, 100);
+            countedHabits++;
+          }
+
+          fill.style.width = Math.min(percent, 100) + "%";
+          label.textContent = Math.min(percent, 100) + "%";
+
+          if (percent >= 100 && target > 0) {
+            completedHabits++;
+          }
+        });
+
+        const avg = countedHabits > 0 ? Math.round(totalPercent / countedHabits) : 0;
+        overallPercentEl.textContent = avg + "%";
+        completedHabitsEl.textContent = completedHabits.toString();
+        totalDaysDoneEl.textContent = totalDaysDone.toString();
+
+        buildDashboard();
+      }
+
+      function buildDashboard() {
+        dashboardEl.innerHTML = "";
+
+        const sortedHabits = [...habits].sort((a, b) => {
+          const ao = typeof a.order === "number" ? a.order : 0;
+          const bo = typeof b.order === "number" ? b.order : 0;
+          return ao - bo;
+        });
+
+        if (sortedHabits.length === 0) {
+          const txt = document.createElement("div");
+          txt.className = "small";
+          txt.textContent = "لا توجد عادات بعد. أضف بعض العادات لظهور الإحصاءات.";
+          dashboardEl.appendChild(txt);
+          return;
+        }
+
+        let totalPercent = 0;
+        let counted = 0;
+        let totalDaysDone = 0;
+
+        sortedHabits.forEach((habit) => {
+          let doneCount = 0;
+          for (let dayIndex = 0; dayIndex < days.length; dayIndex++) {
+            const stored = localStorage.getItem(
+              getCheckKey(CURRENT_WEEK_KEY, habit.id, dayIndex)
+            );
+            if (stored === "true") doneCount++;
+          }
+
+          totalDaysDone += doneCount;
+
+          if (habit.target > 0) {
+            const percent = Math.min(100, Math.round((doneCount / habit.target) * 100));
+            totalPercent += percent;
+            counted++;
+          }
+        });
+
+        const avg = counted > 0 ? Math.round(totalPercent / counted) : 0;
+
+        const cardOverall = document.createElement("div");
+        cardOverall.className = "dash-card";
+        const titleOverall = document.createElement("div");
+        titleOverall.className = "dash-title";
+        titleOverall.textContent = "متوسط التقدم الأسبوعي لكل العادات";
+        const valueOverall = document.createElement("div");
+        valueOverall.className = "dash-value";
+        valueOverall.textContent = avg + "%";
+        const subOverall = document.createElement("div");
+        subOverall.className = "dash-sub";
+        subOverall.textContent = "متوسط النسبة بناءً على جميع العادات ذات الهدف الأسبوعي.";
+        cardOverall.appendChild(titleOverall);
+        cardOverall.appendChild(valueOverall);
+        cardOverall.appendChild(subOverall);
+        dashboardEl.appendChild(cardOverall);
+
+        const cardCount = document.createElement("div");
+        cardCount.className = "dash-card";
+        const titleCount = document.createElement("div");
+        titleCount.className = "dash-title";
+        titleCount.textContent = "عدد العادات";
+        const valueCount = document.createElement("div");
+        valueCount.className = "dash-value";
+        valueCount.textContent = sortedHabits.length.toString();
+        const subCount = document.createElement("div");
+        subCount.className = "dash-sub";
+        subCount.textContent = "إجمالي عدد العادات في النظام.";
+        cardCount.appendChild(titleCount);
+        cardCount.appendChild(valueCount);
+        cardCount.appendChild(subCount);
+        dashboardEl.appendChild(cardCount);
+
+        const cardDays = document.createElement("div");
+        cardDays.className = "dash-card";
+        const titleDays = document.createElement("div");
+        titleDays.className = "dash-title";
+        titleDays.textContent = "عدد الأيام المنجزة هذا الأسبوع";
+        const valueDays = document.createElement("div");
+        valueDays.className = "dash-value";
+        valueDays.textContent = totalDaysDone.toString();
+        const subDays = document.createElement("div");
+        subDays.className = "dash-sub";
+        subDays.textContent = "إجمالي عدد مربعات الإنجاز التي تم اختيارها.";
+        cardDays.appendChild(titleDays);
+        cardDays.appendChild(valueDays);
+        cardDays.appendChild(subDays);
+        dashboardEl.appendChild(cardDays);
+      }
+
+      function resetWeek() {
+        const confirmReset = confirm("هل تريد تصفير جميع إنجازات هذا الأسبوع لجميع العادات؟");
+        if (!confirmReset) return;
+
+        const allKeys = Object.keys(localStorage);
+        allKeys.forEach((key) => {
+          if (key.startsWith("ht_check_" + CURRENT_WEEK_KEY + "_")) {
+            localStorage.removeItem(key);
+          }
+        });
+        buildTable();
+      }
+
+      function showInfo() {
+        alert(
+          [
+            "طريقة الاستخدام:",
+            "",
+            "1. أضف الأقسام التي تناسب حياتك (دين، صحة، عمل، تطوير...).",
+            "2. أضف العادات، واختر لكل عادة قسمًا وهدفًا أسبوعيًا (عدد الأيام التي تريد تحقيق العادة فيها).",
+            "3. ضع علامة ✓ على الأيام التي أنجزت فيها العادة.",
+            "4. الجدول يحسب لك عدد الأيام المنجزة ونسبة التقدم لكل عادة.",
+            "5. لوحة التحكم تعرض لك متوسط التقدم وعدد العادات وإجمالي الأيام المنجزة.",
+            "6. جميع بياناتك محفوظة في المتصفح على هذا الجهاز فقط."
+          ].join("\n")
+        );
+      }
+
+      addSectionBtn.addEventListener("click", addSection);
+      addHabitBtn.addEventListener("click", addHabit);
+      filterSectionEl.addEventListener("change", () => {
+        currentFilterSectionId = filterSectionEl.value;
+        buildTable();
+      });
+      themeToggleBtn.addEventListener("click", toggleTheme);
+      resetWeekBtn.addEventListener("click", resetWeek);
+      infoBtn.addEventListener("click", showInfo);
+
+      applyTheme();
+      setupWeekLabel();
+      buildSectionsUI();
+      buildTable();
+    })();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
